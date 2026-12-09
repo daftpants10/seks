@@ -93,20 +93,20 @@ Figure~\ref{fig:setup} gives an overview of the recording chain. I recorded RR i
 \begin{figure}[ht]
 \centering
 \fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}
-Polar H10 \quad$\rightarrow$\quad SomaSync (iPhone, BLE) \quad$\rightarrow$\quad WebSocket (local network) \quad$\rightarrow$\quad capture server (laptop) \quad$\rightarrow$\quad JSON per trial \quad$\rightarrow$\quad offline pipeline
+Polar H10 \quad$\rightarrow$\quad SomaSync / SelfSense (iPhone, BLE) \quad$\rightarrow$\quad WebSocket (local network) \quad$\rightarrow$\quad capture server (laptop) \quad$\rightarrow$\quad JSON per trial \quad$\rightarrow$\quad offline pipeline
 \vspace{1.5cm}}}
 \caption{Recording chain. \todo{replace with a drawn diagram and a photo of the setup}}
 \label{fig:setup}
 \end{figure}
 
-A first version of the setup connected the H10 directly to a browser page through the Web Bluetooth interface. On the laptop used for recording, this connection repeatedly dropped within seconds of being established, so the final setup routed the signal through a phone. I paired the H10 with the SomaSync application on an iPhone \confirm{app version}. The application keeps the Bluetooth connection stable and streams each RR interval, with its own real-time HRV metrics, over the local network.
+A first version of the setup connected the H10 directly to a browser page through the Web Bluetooth interface. On the laptop used for recording, this connection repeatedly dropped within seconds of being established, so the final setup routed the signal through a phone. I paired the H10 with the SomaSync application (now SelfSense; Nodus Labs, Berlin) on an iPhone \confirm{app name and version used for recording}. The application keeps the Bluetooth connection stable and streams each RR interval, with its own real-time HRV metrics, over the local network.
 
 A custom capture server (Node.js) running on the laptop received this stream. Its web interface, opened in a browser on the same laptop, allowed the experimenter to enter the participant identifier, the condition label and the trial duration before starting each trial. The server time-stamped each RR interval on arrival and stopped the trial automatically when the set duration had elapsed. Every trial therefore had the same length without manual timing. Each trial was saved as one file containing the RR intervals with timestamps and the trial details. A second file kept a raw log of every message received. Keeping the raw log means that any value reported by the streaming application can be recomputed or checked later. The code for the capture server and the analysis pipeline is available in the project repository \todo{repository link or archive DOI}.
 
 \subsection{Real-time Metrics}
 \label{sec:realtime}
 
-In addition to the raw RR intervals, SomaSync reports its own running estimates of heart rate, RMSSD, SDNN, pNN50 and \al, which were stored with each trial. The settings behind these estimates (window length, detrending, artifact handling) are not documented in enough detail to be reproduced \confirm{check with SomaSync documentation or developer}. They were therefore not used for the primary analyses. Instead, they were compared with the offline estimates computed from the same RR intervals (Section~\ref{sec:stats}), which tests whether a consumer application can stand in for an offline pipeline in future, larger studies.
+In addition to the raw RR intervals, SomaSync reports its own running estimates of heart rate, RMSSD, SDNN, pNN50 and \al, which were stored with each trial. The settings behind these estimates (window length, detrending, artifact handling) are not documented in enough detail to be reproduced \confirm{settings requested from the developer, Dmitry Paranyushkin}. They were therefore not used for the primary analyses. Instead, they were compared with the offline estimates computed from the same RR intervals (Section~\ref{sec:stats}), which tests whether a consumer application can stand in for an offline pipeline in future, larger studies.
 
 \subsection{Questionnaires}
 \label{sec:questionnaires}

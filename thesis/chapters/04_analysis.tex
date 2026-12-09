@@ -28,6 +28,8 @@ The primary outcome was a single \al{} value per trial, computed over the full t
 
 Two settings differ from the reference implementation used in most exercise studies and were aligned with it before the final analysis \confirm{implemented and re-run}. First, smoothness-priors detrending with $\lambda = 500$ \citep{tarvainen2002} was applied to the RR series before DFA, to remove slow trends in heart rate that would otherwise inflate the fluctuation function at the larger box sizes. Second, the sliding-window traces were defined in time (two-minute windows, recomputed every 5~s), so that windows contain comparable durations of data across conditions with different heart rates \citep{rogers2022update}. Results with both the original and the aligned settings are reported, so that the effect of these choices is visible \citep{hoos2025}.
 
+Before applying the pipeline to real data, I checked whether it recovers known scaling exponents. I generated synthetic series with set values of $\alpha$ (0.5, 0.75, 1.0 and 1.25), each 150 beats long to match a two-minute trial, using the open-source generator of the Fractality project \citep{fractality}. For each target value I generated 100 series and compared the mean and spread of the estimated \al{} with the target \todo{run the recovery check and report bias and SD per target value}. This tells how precisely a single two-minute trial can resolve the differences between conditions that the hypotheses predict.
+
 \subsection{Pilot Checks}
 \label{sec:pilot-checks}
 
