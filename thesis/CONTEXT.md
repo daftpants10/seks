@@ -18,6 +18,13 @@ This file holds everything needed to pick the thesis up again in a new session. 
    Style: lowercase message, simple, seks.design look for the PDF. Only send after the ethics route is settled. Target: 15 new participants (plus the 5 pilots).
 4. **After that:** data collection, analysis, results, discussion. Full draft by 31 Dec 2026, submission around 21 Jan 2027.
 
+## decision from Timo (Dec 2026)
+
+- Ethics route: **company route**. Timo confirmed the agreement: data are collected within arvy's company work (seks.design), without FU ethics approval, and then handed to arvy as a student to analyse. So no FU ethics application is needed; the draft in `ethics/` is kept as a template for the participant information and consent form, which should still be used.
+- Arvy has 3 pilots of about 5 participants each. The new setting is Block 1 (near Funkhaus): Friday afternoon sessions with stabilised sound and light and a clean pre/post.
+- Still open: is Felix supervisor 1? (asked in a follow-up)
+- Thesis text to update: the ethics todo in Methods 3.1 and the contributions page should describe the company-data arrangement.
+
 ## SelfSense / Fractality (9 Dec 2026)
 
 - Dmitry Paranyushkin (Nodus Labs / EightOS) wrote to arvy with news about SelfSense (selfsense.me, formerly SomaSync, real-time DFA alpha1 for Apple Watch / Polar H10 / Movesense) and Fractality (fractality.app).
