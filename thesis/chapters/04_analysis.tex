@@ -28,7 +28,28 @@ The primary outcome was a single \al{} value per trial, computed over the full t
 
 Two settings differ from the reference implementation used in most exercise studies and were aligned with it before the final analysis \confirm{implemented and re-run}. First, smoothness-priors detrending with $\lambda = 500$ \citep{tarvainen2002} was applied to the RR series before DFA, to remove slow trends in heart rate that would otherwise inflate the fluctuation function at the larger box sizes. Second, the sliding-window traces were defined in time (two-minute windows, recomputed every 5~s), so that windows contain comparable durations of data across conditions with different heart rates \citep{rogers2022update}. Results with both the original and the aligned settings are reported, so that the effect of these choices is visible \citep{hoos2025}.
 
-Before applying the pipeline to real data, I checked whether it recovers known scaling exponents. I generated synthetic series with set values of $\alpha$ (0.5, 0.75, 1.0 and 1.25), each 150 beats long to match a two-minute trial, using the open-source generator of the Fractality project \citep{fractality}. For each target value I generated 100 series and compared the mean and spread of the estimated \al{} with the target \todo{run the recovery check and report bias and SD per target value}. This tells how precisely a single two-minute trial can resolve the differences between conditions that the hypotheses predict.
+Before applying the pipeline to real data, I checked whether it recovers known scaling exponents. I generated synthetic series with set values of $\alpha$ (0.5, 0.75, 1.0 and 1.25), each 150 beats long to match a two-minute trial, using the open-source generator of the Fractality project \citep{fractality}. The generator uses spectral synthesis, and I kept the first candidate for each series, so the series were not selected on their measured exponent. For each target I generated 200 series and estimated \al{} with my pipeline and, for comparison, with the independent DFA implementation that Fractality uses.
+
+Table~\ref{tab:recovery} shows the result. My pipeline recovered the targets closely, with a small upward bias near 0.5 that is typical of DFA on short series. The two implementations agreed well (mean difference $-0.01$, SD of differences 0.05, $r = 0.985$). The spread is the more important number: a single two-minute trial estimates \al{} with a standard deviation of about 0.1. For example, 12.5\% of trials from a process with $\alpha = 1.0$ fell below 0.875, halfway to 0.75. One trial therefore cannot reliably tell 1.0 from 0.75 in one person. Differences of this size become detectable when trials are averaged within participants and compared across the sample, which is how the hypotheses are tested.
+
+\begin{table}[ht]
+\centering
+\caption{Recovery of known scaling exponents from synthetic two-minute series (150 beats, 200 series per target).}
+\label{tab:recovery}
+\small
+\begin{tabular}{c c c}
+\toprule
+Target $\alpha$ & This pipeline, mean (SD) & Fractality DFA, mean (SD) \\
+\midrule
+0.50 & 0.566 (0.089) & 0.572 (0.088) \\
+0.75 & 0.771 (0.101) & 0.780 (0.096) \\
+1.00 & 1.006 (0.111) & 1.011 (0.110) \\
+1.25 & 1.249 (0.129) & 1.267 (0.132) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a further check on real data, I compare each trial's \al{} with the \al{} of the same RR intervals in shuffled order. Shuffling destroys the temporal correlations and should give values near 0.5, so a trial whose \al{} stays close to its shuffled value carries little correlation structure \todo{run the surrogate check on the recorded trials}.
 
 \subsection{Pilot Checks}
 \label{sec:pilot-checks}

@@ -18,6 +18,18 @@ This file holds everything needed to pick the thesis up again in a new session. 
    Style: lowercase message, simple, seks.design look for the PDF. Only send after the ethics route is settled. Target: 15 new participants (plus the 5 pilots).
 4. **After that:** data collection, analysis, results, discussion. Full draft by 31 Dec 2026, submission around 21 Jan 2027.
 
+## SelfSense / Fractality (9 Dec 2026)
+
+- Dmitry Paranyushkin (Nodus Labs / EightOS) wrote to arvy with news about SelfSense (selfsense.me, formerly SomaSync, real-time DFA alpha1 for Apple Watch / Polar H10 / Movesense) and Fractality (fractality.app).
+  - Fractality includes the npm packages `generate-fractal-signal` and `dfa-variability` (both AGPL), the Entrainer (fractal breathing/light cue), Measurement Tools, and MCP servers at mcp.fractality.app (account by invitation, or run locally with `npx -y mcp-fractality`, no limit).
+- Integrated into the thesis:
+  - the app is named as SomaSync/SelfSense in Methods;
+  - a recovery check with synthetic series (Table "recovery" in 4.3; code in hrv-dashboard/validation). Result: our DFA recovers 0.5/0.75/1.0/1.25 as 0.566/0.771/1.006/1.249, the single-trial SD is about 0.1, and it agrees with Fractality's DFA at r = 0.985;
+  - a shuffled-surrogate check is planned;
+  - future work: Entrainer as a fractal pacing cue, and MFDFA.
+- Drafted a reply to Dmitry. It asks for SelfSense's alpha1 settings (window, detrending, artifact correction) and for permission to cite Fractality.
+- The repo is public, so the student ID is deliberately kept out of it (it is only in the Overleaf version).
+
 ## writing style guide (arvy's rules, refined 2026-10-15 after the Enkmann comparison)
 
 Rules from arvy:
